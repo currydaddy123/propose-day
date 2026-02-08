@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .page {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+            width: 100%;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .page.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            max-width: 800px;
+            width: 90%;
+            margin: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Page 1 - Landing */
+        #page1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #page1 .container {
+            text-align: center;
+            padding: 4rem 3rem;
+        }
+
+        .heart-icon {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: normal;
+        }
+
+        .subtitle {
+            color: #555;
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            font-style: italic;
+        }
+
+        button {
+            background: linear-gradient(135deg, #c9a27c 0%, #b8956a 100%);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 5px 15px rgba(184, 149, 106, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(184, 149, 106, 0.5);
+            background: linear-gradient(135deg, #b8956a 0%, #a87e52 100%);
+        }
+
+        /* Page 2 - Letter */
+        #page2 {
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 0;
+        }
+
+        #page2 .container {
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+        .letter-content {
+            line-height: 1.8;
+            color: #333;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        .letter-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 2rem;
+            font-style: italic;
+            color: #c9a27c;
+            font-size: 1.2rem;
+        }
+
+        .continue-btn {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        /* Page 3 - Final Message */
+        #page3 {
+            justify-content: center;
+            align-items: center;
+        }
+
+        #page3 .container {
+            text-align: center;
+            padding: 4rem 3rem;
+        }
+
+        .final-message {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .apology-note {
+            font-size: 1.1rem;
+            color: #666;
+            font-style: italic;
+            margin-top: 2rem;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hearts-animation {
+            font-size: 2rem;
+            margin: 2rem 0;
+            opacity: 0.6;
+        }
+
+        .hearts-animation span {
+            display: inline-block;
+            margin: 0 0.5rem;
+        }
+
+        /* Scrollbar styling */
+        .container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .container::-webkit-scrollbar-track {
+            background: #f5f5f5;
+            border-radius: 10px;
+        }
+
+        .container::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #c9a27c 0%, #b8956a 100%);
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .letter-content {
+                font-size: 1rem;
+            }
+
+            .final-message {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Landing -->
+    <div id="page1" class="page active">
+        <div class="container">
+            <div class="heart-icon">—</div>
+            <h1>A Message for You</h1>
+            <p class="subtitle">Something I've been wanting to tell you...</p>
+            <button onclick="goToPage(2)">Read</button>
+        </div>
+    </div>
+
+    <!-- Page 2: Letter -->
+    <div id="page2" class="page">
+        <div class="container">
+            <h2 class="letter-header">My Dearest Girl,</h2>
+            <div class="letter-content">
+                <p>You are the most precious person in my life. You are the reason why I wake up every morning with a smile on my face. You are the source of my happiness and joy. You are the light of my world and the warmth of my heart. I want you to know how much I appreciate you and everything you do for me.</p>
+
+                <p>You are always there to support me, encourage me, comfort me, and inspire me. You are always understanding, patient, kind, and generous. You are always loyal, faithful, honest, and respectful. You are everything I ever dreamed of and more. You have no idea how much you mean to me. You have no idea how much you affect me.</p>
+
+                <p>You have no idea how much you touch me. You have no idea how much you make me feel. You make me feel alive, you make me feel loved, you make me feel special, you make me feel beautiful. You are the best thing that ever happened to me. You are the best gift I ever received. You are the best partner I ever had. You are the best girl ever made.</p>
+
+                <p>You are the best lover I ever found. You are my soulmate, my other half, my perfect match. You are my companion, my confidant, my ally. You are my partner in crime, my partner in life, my partner in love. You are my everything, my all, my only. I can't imagine my life without you. I can't imagine a day without seeing your face, hearing your voice, feeling your touch, smelling your scent, or tasting your kiss.</p>
+
+                <p>I can't imagine a moment without thinking of you, dreaming of you, longing for you, missing you, loving you. You are the only one who can make me laugh when I'm sad, make me calm when I'm angry, make me brave when I'm scared, make me strong when I'm weak, make me better when I'm broken.</p>
+
+                <p>You are the only one who can fill the emptiness in my heart, heal the wounds in my soul, soothe the pain in my body, ease the stress in my mind, lift the burden in my spirit.</p>
+
+                <p>You are the only one who can satisfy my desires, fulfill my needs, meet my expectations, match my standards, and exceed my dreams. You are the only one who can understand me, accept me, respect me, trust me, love me.</p>
+
+                <p>You are the only one who can make me happy, and I want to make you happy too. I want to be there for you, as you are there for me. I want to support you, as you support me. I want to encourage you, as you encourage me. I want to comfort you, as you comfort me. I want to inspire you, as you inspire me. I want your shoulder to lean on, your ear to listen, your hand to hold, your chest to cuddle, your lips to kiss.</p>
+
+                <p>I want to be your rock, your shield, your sword, your protector. I want to be your partner, your lover, your everything. I want to be yours, and I want you to be mine.</p>
+
+                <p>I want to share my life with you, and I want you to share your life with me. I want to grow old with you, and I want you to grow old with me. I want to love you and I want you to love me.</p>
+
+                <div class="signature"> Maani</div>
+            </div>
+            <div class="continue-btn">
+                <button onclick="goToPage(3)">Continue...</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Final Message -->
+    <div id="page3" class="page">
+        <div class="container">
+            <div class="hearts-animation">
+                <span>—</span>
+            </div>
+            <p class="final-message">
+                Happy Propose Day to my beautiful woman of my dreams, my future wife and my everything 💗
+            </p>
+            <p class="apology-note">
+                I'm sorry I'm not able to do anything much because of obvious reasons. This is the least I can do to make you feel appreciated today.
+            </p>
+            <div class="hearts-animation">
+                <span>—</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Page navigation
+        function goToPage(pageNum) {
+            const currentPage = document.querySelector('.page.active');
+            const nextPage = document.getElementById('page' + pageNum);
+            
+            currentPage.classList.remove('active');
+            
+            setTimeout(() => {
+                nextPage.classList.add('active');
+            }, 100);
+        }
+    </script>
+</body>
+</html>
